@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions 2025 - REDES PHARMACY | Begin Your Pharmacy Journey</title>
+    <meta name="description" content="Apply for B.Pharm, M.Pharm, Pharm.D, and Ph.D programs at REDES PHARMACY for 2025 academic year. Check eligibility, fees, scholarships and important dates.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626', // Merune red
+                        secondary: '#1e40af', // Deep blue
+                        accent: '#ef4444', // Lighter red
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'fadeIn': 'fadeIn 0.8s ease-in-out',
+                        'slideUp': 'slideUp 0.8s ease-out',
+                        'slideInLeft': 'slideInLeft 0.8s ease-out',
+                        'slideInRight': 'slideInRight 0.8s ease-out',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        slideInLeft: {
+                            '0%': { transform: 'translateX(-30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(220, 38, 38, 0.5)' },
+                            '100%': { boxShadow: '0 0 20px rgba(220, 38, 38, 0.8)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { 
+                                transform: 'scale(1)',
+                                boxShadow: '0 0 10px rgba(220, 38, 38, 0.5)'
+                            },
+                            '50%': { 
+                                transform: 'scale(1.05)',
+                                boxShadow: '0 0 25px rgba(220, 38, 38, 0.8)'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(220, 38, 38, 0.85), rgba(30, 64, 175, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #dc2626;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 40px;
+        }
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #dc2626;
+            z-index: 2;
+        }
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 20px;
+            width: 1px;
+            height: calc(100% + 25px);
+            background: #dc2626;
+        }
+        .timeline-item:last-child:after {
+            display: none;
+        }
+        .scholarship-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .scholarship-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .countdown-item {
+            transition: all 0.3s ease;
+        }
+        .countdown-item:hover {
+            transform: translateY(-5px);
+        }
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 4px;
+            background: linear-gradient(90deg, #dc2626, #1e40af);
+            bottom: -10px;
+            left: 15%;
+            border-radius: 2px;
+        }
+        .accordion-item {
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .accordion-header {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .accordion-header:hover {
+            background-color: #fef2f2;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .accordion-content.active {
+            max-height: 500px;
+        }
+        .table-row {
+            transition: all 0.3s ease;
+        }
+        .table-row:hover {
+            background-color: #fef2f2;
+        }
+        .apply-button {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-poppins bg-light text-dark">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">RP</div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">REDES PHARMACY</h1>
+                        <p class="text-xs text-gray-500">Hyderabad</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Home</a>
+                    
+                    <div class="dropdown relative">
+                        <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300 flex items-center">
+                            About <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="dropdown-menu absolute hidden bg-white shadow-xl rounded-lg mt-4 py-3 w-48 z-10 border border-gray-100">
+                            <a href="about.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">About Us</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown relative">
+                        <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300 flex items-center">
+                            Courses <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="dropdown-menu absolute hidden bg-white shadow-xl rounded-lg mt-4 py-3 w-48 z-10 border border-gray-100">
+                            <a href="courses.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">Courses</a>
+                            <a href="addmission.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">Addmission</a>
+                        </div>
+                    </div>
+                    
+                    <a href="research.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Research</a>
+                    
+                    <a href="department.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Departments</a>
+                    <a href="faculty.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Faculty</a>
+                    <a href="infrastructure.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Infrastructure</a>
+                    <a href="news.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">News</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Contact</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-primary focus:outline-none transition duration-300">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden py-4 border-t border-gray-200 bg-white rounded-lg shadow-lg mt-2">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">About</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Courses</a>
+                    <a href="research.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Research</a>
+                    <a href="addmission.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Admissions</a>
+                    <a href="department.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Departments</a>
+                    <a href="faculty.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Faculty</a>
+                    <a href="infrastructure.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Infrastructure</a>
+                    <a href="news.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">News</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-24 md:py-32 relative overflow-hidden">
+        <!-- Floating elements for visual interest -->
+        <div class="floating-element absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full blur-xl"></div>
+        <div class="floating-element absolute bottom-20 right-10 w-32 h-32 bg-white/10 rounded-full blur-xl" style="animation-delay: 2s;"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-slideUp">Admissions 2025 – Begin Your Journey</h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto animate-slideUp" style="animation-delay: 0.2s;">Join REDES PHARMACY and shape your future in pharmaceutical sciences.</p>
+            <div class="animate-slideUp" style="animation-delay: 0.4s;">
+                <a href="#admission-process" class="inline-flex items-center bg-white text-primary font-semibold py-3 px-8 rounded-xl hover:bg-gray-100 transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                    View Admission Process <i class="fas fa-arrow-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="py-12 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="animate-fadeIn" style="animation-delay: 0.1s;">
+                    <p class="text-3xl font-bold text-primary mb-2">200+</p>
+                    <p class="text-gray-600 font-medium">Seats Available</p>
+                </div>
+                <div class="animate-fadeIn" style="animation-delay: 0.2s;">
+                    <p class="text-3xl font-bold text-primary mb-2">15+</p>
+                    <p class="text-gray-600 font-medium">Scholarship Types</p>
+                </div>
+                <div class="animate-fadeIn" style="animation-delay: 0.3s;">
+                    <p class="text-3xl font-bold text-primary mb-2">95%</p>
+                    <p class="text-gray-600 font-medium">Placement Record</p>
+                </div>
+                <div class="animate-fadeIn" style="animation-delay: 0.4s;">
+                    <p class="text-3xl font-bold text-primary mb-2">30+</p>
+                    <p class="text-gray-600 font-medium">Years of Excellence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admission Steps Timeline -->
+    <section id="admission-process" class="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold text-primary mb-4">Admission Process</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Follow these simple steps to secure your seat at REDES PHARMACY for the 2025 academic year.</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <!-- Step 1 -->
+                <div class="timeline-item animate-slideInLeft">
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gradient-to-br from-primary to-red-500 rounded-xl flex items-center justify-center text-white font-bold text-lg mr-4 shadow-lg">1</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-primary mb-2">Check Eligibility & Apply Online</h3>
+                                <p class="text-gray-600 mb-4">Review the eligibility criteria for your desired program and submit the online application form with required documents.</p>
+                                <ul class="text-gray-600 text-sm list-disc pl-5 space-y-1">
+                                    <li>Fill the online application form</li>
+                                    <li>Upload required documents</li>
+                                    <li>Pay application fee (₹1000)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="timeline-item animate-slideInRight" style="animation-delay: 0.2s;">
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gradient-to-br from-secondary to-blue-500 rounded-xl flex items-center justify-center text-white font-bold text-lg mr-4 shadow-lg">2</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-primary mb-2">Appear for Entrance Test</h3>
+                                <p class="text-gray-600 mb-4">Qualify in the REDES Pharmacy Entrance Test (RPET) or submit valid scores from national/state level pharmacy entrance exams.</p>
+                                <ul class="text-gray-600 text-sm list-disc pl-5 space-y-1">
+                                    <li>RPET conducted every month</li>
+                                    <li>GPAT/NEET scores accepted</li>
+                                    <li>State-level exam scores considered</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="timeline-item animate-slideInLeft" style="animation-delay: 0.4s;">
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gradient-to-br from-primary to-purple-600 rounded-xl flex items-center justify-center text-white font-bold text-lg mr-4 shadow-lg">3</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-primary mb-2">Counseling & Seat Allotment</h3>
+                                <p class="text-gray-600 mb-4">Participate in the counseling process based on your entrance test rank and preferences for program specialization.</p>
+                                <ul class="text-gray-600 text-sm list-disc pl-5 space-y-1">
+                                    <li>Online counseling process</li>
+                                    <li>Choice filling for specialization</li>
+                                    <li>Provisional seat allotment</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="timeline-item animate-slideInRight" style="animation-delay: 0.6s;">
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gradient-to-br from-secondary to-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-lg mr-4 shadow-lg">4</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-primary mb-2">Document Verification</h3>
+                                <p class="text-gray-600 mb-4">Submit original documents for verification at the admission office to confirm your eligibility and seat.</p>
+                                <ul class="text-gray-600 text-sm list-disc pl-5 space-y-1">
+                                    <li>10th & 12th mark sheets</li>
+                                    <li>Transfer certificate</li>
+                                    <li>Entrance exam scorecard</li>
+                                    <li>Identity proof</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 5 -->
+                <div class="timeline-item animate-slideInLeft" style="animation-delay: 0.8s;">
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gradient-to-br from-primary to-green-600 rounded-xl flex items-center justify-center text-white font-bold text-lg mr-4 shadow-lg">5</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-primary mb-2">Fee Payment & Enrollment</h3>
+                                <p class="text-gray-600 mb-4">Complete the admission process by paying the first installment of fees and completing the enrollment formalities.</p>
+                                <ul class="text-gray-600 text-sm list-disc pl-5 space-y-1">
+                                    <li>Pay tuition fee & other charges</li>
+                                    <li>Complete hostel formalities (if applicable)</li>
+                                    <li>Receive student ID & welcome kit</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Tables -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold text-primary mb-4">Eligibility Criteria</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Check the eligibility requirements for our various pharmacy programs.</p>
+            </div>
+            
+            <!-- B.Pharm Eligibility -->
+            <div class="mb-12 animate-fadeIn">
+                <h3 class="text-2xl font-bold text-primary mb-6 flex items-center">
+                    <i class="fas fa-graduation-cap mr-3 text-secondary"></i> B.Pharm Eligibility
+                </h3>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Program</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Educational Qualification</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Minimum Marks</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Entrance Exam</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="table-row">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-primary">B.Pharm - Regular</div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="text-sm text-gray-900">10+2 with Physics, Chemistry, and Biology/Mathematics</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">50% aggregate (45% for reserved categories)</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">RPET / State Pharmacy Entrance Test</div>
+                                    </td>
+                                </tr>
+                                <tr class="table-row">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-primary">B.Pharm - Lateral Entry</div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="text-sm text-gray-900">Diploma in Pharmacy from recognized institute</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">60% aggregate in Diploma</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">Direct admission based on diploma marks</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- M.Pharm Eligibility -->
+            <div class="mb-12 animate-fadeIn" style="animation-delay: 0.2s;">
+                <h3 class="text-2xl font-bold text-primary mb-6 flex items-center">
+                    <i class="fas fa-flask mr-3 text-secondary"></i> M.Pharm Eligibility
+                </h3>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Specialization</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Educational Qualification</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Minimum Marks</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Entrance Exam</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="table-row">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-primary">Pharmaceutics</div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="text-sm text-gray-900">B.Pharm from PCI approved institution</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">55% aggregate (50% for reserved categories)</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">GPAT / RPET-PG</div>
+                                    </td>
+                                </tr>
+                                <tr class="table-row">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-primary">Pharmacology</div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="text-sm text-gray-900">B.Pharm from PCI approved institution</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">55% aggregate (50% for reserved categories)</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">GPAT / RPET-PG</div>
+                                    </td>
+                                </tr>
+                                <tr class="table-row">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-primary">Pharmaceutical Analysis</div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="text-sm text-gray-900">B.Pharm from PCI approved institution</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">55% aggregate (50% for reserved categories)</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">GPAT / RPET-PG</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pharm.D & Ph.D Eligibility -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Pharm.D Eligibility -->
+                <div class="animate-fadeIn" style="animation-delay: 0.4s;">
+                    <h3 class="text-2xl font-bold text-primary mb-6 flex items-center">
+                        <i class="fas fa-user-md mr-3 text-secondary"></i> Pharm.D Eligibility
+                    </h3>
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Program</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Qualification</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Minimum Marks</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr class="table-row">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="text-sm font-medium text-primary">Pharm.D (6 Years)</div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="text-sm text-gray-900">10+2 with Physics, Chemistry, and Biology</div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="text-sm text-gray-900">50% aggregate</div>
+                                        </td>
+                                    </tr>
+                                    <tr class="table-row">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="text-sm font-medium text-primary">Pharm.D (PB - 3 Years)</div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="text-sm text-gray-900">B.Pharm from recognized institution</div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="text-sm text-gray-900">55% aggregate</div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ph.D Eligibility -->
+                <div class="animate-fadeIn" style="animation-delay: 0.6s;">
+                    <h3 class="text-2xl font-bold text-primary mb-6 flex items-center">
+                        <i class="fas fa-graduation-cap mr-3 text-secondary"></i> Ph.D Eligibility
+                    </h3>
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Specialization</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Qualification</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Minimum Marks</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr class="table-row">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="text-sm font-medium text-primary">Pharmaceutical Sciences</div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="text-sm text-gray-900">M.Pharm in relevant specialization</div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="text-sm text-gray-900">60% aggregate in PG</div>
+                                        </td>
+                                    </tr>
+                                    <tr class="table-row">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="text-sm font-medium text-primary">Pharmacology</div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="text-sm text-gray-900">M.Pharm in Pharmacology</div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="text-sm text-gray-900">60% aggregate in PG</div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fee Structure -->
+    <section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold text-primary mb-4">Fee Structure</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Transparent fee structure for all our pharmacy programs.</p>
+            </div>
+            
+            <!-- B.Pharm Fee Accordion -->
+            <div class="mb-8 animate-fadeIn">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="accordion-header p-6 border-b border-gray-200 flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-primary flex items-center">
+                            <i class="fas fa-graduation-cap mr-3 text-secondary"></i> B.Pharm Fee Structure
+                        </h3>
+                        <i class="fas fa-chevron-down text-gray-500 transition-transform duration-300"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="p-6">
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Year</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tuition Fee</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Development Fee</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Other Charges</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        <tr class="table-row">
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-primary">1st Year</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹85,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹15,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹10,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-bold text-primary">₹1,10,000</div>
+                                            </td>
+                                        </tr>
+                                        <tr class="table-row">
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-primary">2nd Year</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹85,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹15,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹8,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-bold text-primary">₹1,08,000</div>
+                                            </td>
+                                        </tr>
+                                        <tr class="table-row">
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-primary">3rd Year</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹85,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹15,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹8,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-bold text-primary">₹1,08,000</div>
+                                            </td>
+                                        </tr>
+                                        <tr class="table-row">
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-primary">4th Year</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹85,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹15,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹8,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-bold text-primary">₹1,08,000</div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-6 p-4 bg-red-50 rounded-lg border border-red-200">
+                                <p class="text-sm text-primary"><span class="font-bold">Note:</span> Hostel fee is additional ₹60,000 per year (including mess charges). One-time admission fee of ₹5,000 applicable for first year only.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- M.Pharm Fee Accordion -->
+            <div class="mb-8 animate-fadeIn" style="animation-delay: 0.2s;">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="accordion-header p-6 border-b border-gray-200 flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-primary flex items-center">
+                            <i class="fas fa-flask mr-3 text-secondary"></i> M.Pharm Fee Structure
+                        </h3>
+                        <i class="fas fa-chevron-down text-gray-500 transition-transform duration-300"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="p-6">
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Year</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tuition Fee</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Development Fee</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Other Charges</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        <tr class="table-row">
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-primary">1st Year</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹1,20,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹25,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹15,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-bold text-primary">₹1,60,000</div>
+                                            </td>
+                                        </tr>
+                                        <tr class="table-row">
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-primary">2nd Year</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹1,20,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹25,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">₹12,000</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-bold text-primary">₹1,57,000</div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pharm.D & Ph.D Fee Accordions -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Pharm.D Fee Accordion -->
+                <div class="animate-fadeIn" style="animation-delay: 0.4s;">
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden h-full">
+                        <div class="accordion-header p-6 border-b border-gray-200 flex justify-between items-center">
+                            <h3 class="text-xl font-bold text-primary flex items-center">
+                                <i class="fas fa-user-md mr-3 text-secondary"></i> Pharm.D Fee Structure
+                            </h3>
+                            <i class="fas fa-chevron-down text-gray-500 transition-transform duration-300"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="p-6">
+                                <div class="overflow-x-auto">
+                                    <table class="min-w-full divide-y divide-gray-200">
+                                        <thead class="bg-gray-50">
+                                            <tr>
+                                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Year</th>
+                                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tuition Fee</th>
+                                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="bg-white divide-y divide-gray-200">
+                                            <tr class="table-row">
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm font-medium text-primary">1st Year</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">₹1,50,000</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm font-bold text-primary">₹1,80,000</div>
+                                                </td>
+                                            </tr>
+                                            <tr class="table-row">
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm font-medium text-primary">2nd-6th Year</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">₹1,50,000/year</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm font-bold text-primary">₹1,75,000/year</div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ph.D Fee Accordion -->
+                <div class="animate-fadeIn" style="animation-delay: 0.6s;">
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden h-full">
+                        <div class="accordion-header p-6 border-b border-gray-200 flex justify-between items-center">
+                            <h3 class="text-xl font-bold text-primary flex items-center">
+                                <i class="fas fa-graduation-cap mr-3 text-secondary"></i> Ph.D Fee Structure
+                            </h3>
+                            <i class="fas fa-chevron-down text-gray-500 transition-transform duration-300"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="p-6">
+                                <div class="overflow-x-auto">
+                                    <table class="min-w-full divide-y divide-gray-200">
+                                        <thead class="bg-gray-50">
+                                            <tr>
+                                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Year</th>
+                                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tuition Fee</th>
+                                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="bg-white divide-y divide-gray-200">
+                                            <tr class="table-row">
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm font-medium text-primary">1st Year</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">₹80,000</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm font-bold text-primary">₹1,05,000</div>
+                                                </td>
+                                            </tr>
+                                            <tr class="table-row">
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm font-medium text-primary">2nd Year Onwards</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">₹60,000/year</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm font-bold text-primary">₹85,000/year</div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scholarships & Financial Aid -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold text-primary mb-4">Scholarships & Financial Aid</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">We offer various scholarships to support meritorious and deserving students.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Scholarship 1 -->
+                <div class="scholarship-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-primary to-red-500 flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-trophy text-white text-6xl z-10"></i>
+                        <div class="absolute inset-0 bg-black/10"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Merit Scholarship</h3>
+                        <p class="text-gray-600 text-sm mb-4">Awarded to students with outstanding academic performance in qualifying examinations.</p>
+                        <div class="mb-4">
+                            <span class="inline-block bg-red-100 text-primary text-xs px-3 py-1 rounded-full">Eligibility: 90%+ in 12th/Diploma</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">Up to 100% Tuition Fee</span>
+                            <a href="#" class="text-secondary font-semibold hover:text-primary transition duration-300 text-sm">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scholarship 2 -->
+                <div class="scholarship-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-secondary to-blue-500 flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-users text-white text-6xl z-10"></i>
+                        <div class="absolute inset-0 bg-black/10"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Sports Scholarship</h3>
+                        <p class="text-gray-600 text-sm mb-4">For students who have represented at state/national level in sports competitions.</p>
+                        <div class="mb-4">
+                            <span class="inline-block bg-blue-100 text-primary text-xs px-3 py-1 rounded-full">Eligibility: State/National Level Player</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">Up to 50% Tuition Fee</span>
+                            <a href="#" class="text-secondary font-semibold hover:text-primary transition duration-300 text-sm">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scholarship 3 -->
+                <div class="scholarship-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-hand-holding-heart text-white text-6xl z-10"></i>
+                        <div class="absolute inset-0 bg-black/10"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Economically Weaker Section</h3>
+                        <p class="text-gray-600 text-sm mb-4">Financial support for students from economically disadvantaged backgrounds.</p>
+                        <div class="mb-4">
+                            <span class="inline-block bg-purple-100 text-primary text-xs px-3 py-1 rounded-full">Eligibility: Family Income < ₹5 LPA</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">Up to 75% Tuition Fee</span>
+                            <a href="#" class="text-secondary font-semibold hover:text-primary transition duration-300 text-sm">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scholarship 4 -->
+                <div class="scholarship-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-secondary to-indigo-600 flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-female text-white text-6xl z-10"></i>
+                        <div class="absolute inset-0 bg-black/10"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Women in Pharmacy</h3>
+                        <p class="text-gray-600 text-sm mb-4">Special scholarship to encourage female students to pursue pharmacy education.</p>
+                        <div class="mb-4">
+                            <span class="inline-block bg-indigo-100 text-primary text-xs px-3 py-1 rounded-full">Eligibility: Female Candidates</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">25% Tuition Fee</span>
+                            <a href="#" class="text-secondary font-semibold hover:text-primary transition duration-300 text-sm">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scholarship 5 -->
+                <div class="scholarship-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-primary to-green-600 flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-gem text-white text-6xl z-10"></i>
+                        <div class="absolute inset-0 bg-black/10"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Sibling Scholarship</h3>
+                        <p class="text-gray-600 text-sm mb-4">Discount for siblings studying together at REDES PHARMACY.</p>
+                        <div class="mb-4">
+                            <span class="inline-block bg-green-100 text-primary text-xs px-3 py-1 rounded-full">Eligibility: Siblings at REDES</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">15% Tuition Fee</span>
+                            <a href="#" class="text-secondary font-semibold hover:text-primary transition duration-300 text-sm">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scholarship 6 -->
+                <div class="scholarship-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-secondary to-cyan-600 flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-book-reader text-white text-6xl z-10"></i>
+                        <div class="absolute inset-0 bg-black/10"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">Pharmacy Council Scholarship</h3>
+                        <p class="text-gray-600 text-sm mb-4">Scholarship offered by Pharmacy Council of India for meritorious students.</p>
+                        <div class="mb-4">
+                            <span class="inline-block bg-cyan-100 text-primary text-xs px-3 py-1 rounded-full">Eligibility: PCI Guidelines</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">₹20,000 per year</span>
+                            <a href="#" class="text-secondary font-semibold hover:text-primary transition duration-300 text-sm">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Dates Countdown -->
+    <section class="py-16 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Important Dates</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">Mark your calendar for these important admission deadlines.</p>
+            
+            <!-- Countdown Timer -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 max-w-3xl mx-auto">
+                <div class="countdown-item bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="countdown-days">45</div>
+                    <div class="text-lg">Days</div>
+                </div>
+                <div class="countdown-item bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="countdown-hours">12</div>
+                    <div class="text-lg">Hours</div>
+                </div>
+                <div class="countdown-item bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="countdown-minutes">30</div>
+                    <div class="text-lg">Minutes</div>
+                </div>
+                <div class="countdown-item bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="countdown-seconds">15</div>
+                    <div class="text-lg">Seconds</div>
+                </div>
+            </div>
+            
+            <!-- Important Dates List -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 max-w-3xl mx-auto">
+                <h3 class="text-2xl font-bold mb-6">Admission Schedule 2025</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center pb-2 border-b border-white/20">
+                            <span>Application Start Date</span>
+                            <span class="font-bold">15 January 2025</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-white/20">
+                            <span>Last Date for Application</span>
+                            <span class="font-bold">31 May 2025</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-white/20">
+                            <span>Entrance Test (RPET)</span>
+                            <span class="font-bold">15 June 2025</span>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center pb-2 border-b border-white/20">
+                            <span>Result Declaration</span>
+                            <span class="font-bold">25 June 2025</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-white/20">
+                            <span>Counselling Start</span>
+                            <span class="font-bold">1 July 2025</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-white/20">
+                            <span>Academic Session Begins</span>
+                            <span class="font-bold">1 August 2025</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Prospectus -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="section-title text-3xl md:text-4xl font-bold text-primary mb-4">Get Complete Information</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-10">Download our detailed prospectus with comprehensive information about programs, faculty, facilities, and admission process.</p>
+            <a href="#" class="inline-flex items-center bg-gradient-to-r from-primary to-red-500 text-white font-semibold py-4 px-10 rounded-xl hover:shadow-xl transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                <i class="fas fa-download mr-3"></i> Download Prospectus 2025
+            </a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6">Ready to Begin Your Pharmacy Journey?</h2>
+            <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">Take the first step towards a rewarding career in pharmaceutical sciences.</p>
+            <a href="#" class="apply-button inline-flex items-center bg-gradient-to-r from-primary to-secondary text-white font-bold py-5 px-12 rounded-2xl text-lg shadow-2xl">
+                Apply Now <i class="fas fa-arrow-right ml-3"></i>
+            </a>
+            <p class="text-gray-500 mt-6">Applications for 2025 academic year are now open</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Contact Us</h3>
+                    <div class="space-y-4">
+                        <p class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-4 text-accent"></i>
+                            <span>Pharmacy Nagar, Gachibowli, Hyderabad, Telangana 500032</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone-alt mr-4 text-accent"></i>
+                            <span>+91 40 1234 5678</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-4 text-accent"></i>
+                            <span>info@redespharmacy.edu.in</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Home</a></li>
+                        <li><a href="about.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> About Us</a></li>
+                        <li><a href="courses.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Courses</a></li>
+                        <li><a href="research.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Research</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Admissions</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Programs -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Programs</h3>
+                    <ul class="space-y-3">
+                        <li><a href="courses.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> B.Pharm</a></li>
+                        <li><a href="courses.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> M.Pharm</a></li>
+                        <li><a href="courses.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Pharm.D</a></li>
+                        <li><a href="courses.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Ph.D</a></li>
+                        <li><a href="courses.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Short Term Courses</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Social Media -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Connect With Us</h3>
+                    <div class="flex space-x-4 mb-8">
+                        <a href="#" class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-3">Subscribe to our newsletter</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-3 w-full rounded-l-xl text-dark focus:outline-none">
+                        <button class="bg-accent hover:bg-red-500 px-5 rounded-r-xl transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-700 text-center text-gray-400">
+                <p>&copy; 2023 REDES PHARMACY College, Hyderabad. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Accordion functionality
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('i');
+                
+                // Toggle active class on content
+                content.classList.toggle('active');
+                
+                // Rotate icon
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+            });
+        });
+
+        // Countdown timer
+        function updateCountdown() {
+            // Set the target date (June 15, 2025)
+            const targetDate = new Date('June 15, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = targetDate - now;
+            
+            // Calculate days, hours, minutes, seconds
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            // Update the countdown elements
+            document.getElementById('countdown-days').textContent = days;
+            document.getElementById('countdown-hours').textContent = hours;
+            document.getElementById('countdown-minutes').textContent = minutes;
+            document.getElementById('countdown-seconds').textContent = seconds;
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+
+        // GSAP animations on scroll
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animate timeline items on scroll
+        gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+            gsap.from(item, {
+                scrollTrigger: {
+                    trigger: item,
+                    start: "top 80%",
+                    end: "bottom 20%",
+                    toggleActions: "play none none reverse"
+                },
+                x: i % 2 === 0 ? -50 : 50,
+                opacity: 0,
+                duration: 0.8,
+                delay: i * 0.2,
+                ease: "power2.out"
+            });
+        });
+        
+        // Animate tables on scroll
+        gsap.utils.toArray('.table-row').forEach((row, i) => {
+            gsap.from(row, {
+                scrollTrigger: {
+                    trigger: row,
+                    start: "top 85%",
+                    end: "bottom 20%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 20,
+                opacity: 0,
+                duration: 0.5,
+                delay: i * 0.05,
+                ease: "power2.out"
+            });
+        });
+        
+        // Animate scholarship cards on scroll
+        gsap.utils.toArray('.scholarship-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 80%",
+                    end: "bottom 20%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 30,
+                opacity: 0,
+                duration: 0.6,
+                delay: i * 0.1,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Events - REDES PHARMACY | Premier Pharmacy Education in Hyderabad</title>
+    <meta name="description" content="Stay updated with the latest news, events, and achievements at REDES PHARMACY College in Hyderabad.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626', // Merune red
+                        secondary: '#1e40af', // Deep blue
+                        accent: '#ef4444', // Lighter red
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'fadeIn': 'fadeIn 0.8s ease-in-out',
+                        'slideUp': 'slideUp 0.8s ease-out',
+                        'slideInLeft': 'slideInLeft 0.8s ease-out',
+                        'slideInRight': 'slideInRight 0.8s ease-out',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        slideInLeft: {
+                            '0%': { transform: 'translateX(-30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(220, 38, 38, 0.85), rgba(30, 64, 175, 0.9)), url('https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #dc2626;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        .news-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .news-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .news-card:hover .news-image {
+            transform: scale(1.05);
+            transition: transform 0.5s ease;
+        }
+        .news-card:hover .news-content {
+            background: linear-gradient(to bottom, #fef2f2, #ffffff);
+        }
+        .event-card {
+            transition: all 0.4s ease;
+        }
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+        }
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #dc2626, #1e40af);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            box-shadow: 0 4px 15px 0 rgba(220, 38, 38, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px 0 rgba(220, 38, 38, 0.4);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            box-shadow: 0 4px 15px 0 rgba(30, 64, 175, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px 0 rgba(30, 64, 175, 0.4);
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 4px;
+            background: linear-gradient(90deg, #dc2626, #1e40af);
+            bottom: -10px;
+            left: 15%;
+            border-radius: 2px;
+        }
+        .event-carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .event-slide {
+            display: none;
+            transition: opacity 0.5s ease;
+        }
+        .event-slide.active {
+            display: block;
+            opacity: 1;
+        }
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .carousel-indicator.active {
+            background-color: white;
+        }
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.7);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .carousel-nav:hover {
+            background-color: white;
+        }
+        .carousel-nav.prev {
+            left: 15px;
+        }
+        .carousel-nav.next {
+            right: 15px;
+        }
+        .filter-tab {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .filter-tab:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 50%;
+            background-color: #dc2626;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .filter-tab.active {
+            color: #dc2626;
+            font-weight: 600;
+        }
+        .filter-tab.active:after {
+            width: 100%;
+        }
+        .filter-tab:hover:after {
+            width: 100%;
+        }
+        .archive-item {
+            transition: all 0.3s ease;
+        }
+        .archive-item:hover {
+            background-color: #fef2f2;
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body class="font-poppins bg-light text-dark">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">RP</div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">REDES PHARMACY</h1>
+                        <p class="text-xs text-gray-500">Hyderabad</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Home</a>
+                    
+                    <div class="dropdown relative">
+                        <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300 flex items-center">
+                            About <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="dropdown-menu absolute hidden bg-white shadow-xl rounded-lg mt-4 py-3 w-48 z-10 border border-gray-100">
+                            <a href="about.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">About Us</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown relative">
+                        <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300 flex items-center">
+                            Courses <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="dropdown-menu absolute hidden bg-white shadow-xl rounded-lg mt-4 py-3 w-48 z-10 border border-gray-100">
+                            <a href="courses.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">Courses</a>
+                            <a href="addmission.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">Addmission</a>
+                        </div>
+                    </div>
+                    
+                    <a href="research.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Research</a>
+                    
+                    <a href="department.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Departments</a>
+                    <a href="faculty.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Faculty</a>
+                    <a href="infrastructure.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Infrastructure</a>
+                    <a href="news.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">News</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Contact</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-primary focus:outline-none transition duration-300">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden py-4 border-t border-gray-200 bg-white rounded-lg shadow-lg mt-2">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">About</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Courses</a>
+                    <a href="research.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Research</a>
+                    <a href="addmission.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Admissions</a>
+                    <a href="department.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Departments</a>
+                    <a href="faculty.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Faculty</a>
+                    <a href="infrastructure.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Infrastructure</a>
+                    <a href="news.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">News</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-20 md:py-32 relative overflow-hidden">
+        <!-- Floating elements for visual interest -->
+        <div class="floating-element absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full blur-xl"></div>
+        <div class="floating-element absolute bottom-20 right-10 w-32 h-32 bg-white/10 rounded-full blur-xl" style="animation-delay: 2s;"></div>
+        <div class="floating-element absolute top-1/2 left-1/3 w-16 h-16 bg-white/10 rounded-full blur-xl" style="animation-delay: 4s;"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center animate-fadeIn">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-slideUp">Latest News & <span class="bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Achievements</span></h1>
+                <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto animate-slideUp" style="animation-delay: 0.2s;">Stay updated with the latest happenings, achievements, and events at REDES PHARMACY.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-6 animate-slideUp" style="animation-delay: 0.4s;">
+                    <a href="#news" class="btn-primary text-white font-semibold py-4 px-10 rounded-xl">Latest News</a>
+                    <a href="#events" class="btn-secondary text-white font-semibold py-4 px-10 rounded-xl">Upcoming Events</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="animate-fadeIn" style="animation-delay: 0.1s;">
+                    <p class="stats-number">50+</p>
+                    <p class="text-gray-600 font-medium">Events This Year</p>
+                </div>
+                <div class="animate-fadeIn" style="animation-delay: 0.2s;">
+                    <p class="stats-number">25+</p>
+                    <p class="text-gray-600 font-medium">Research Publications</p>
+                </div>
+                <div class="animate-fadeIn" style="animation-delay: 0.3s;">
+                    <p class="stats-number">15+</p>
+                    <p class="text-gray-600 font-medium">Awards & Recognitions</p>
+                </div>
+                <div class="animate-fadeIn" style="animation-delay: 0.4s;">
+                    <p class="stats-number">1000+</p>
+                    <p class="text-gray-600 font-medium">Participants Engaged</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Cards Grid -->
+    <section id="news" class="py-16 bg-light">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold text-primary mb-4">Latest News</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Stay informed about the latest developments, achievements, and announcements from REDES PHARMACY.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- News 1 -->
+                <div class="news-card bg-white rounded-2xl overflow-hidden shadow-lg animate-slideUp">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Pharmacy Conference" class="news-image w-full h-48 object-cover">
+                    </div>
+                    <div class="news-content p-6 transition duration-500">
+                        <span class="text-sm text-primary font-semibold bg-red-50 py-1 px-3 rounded-full">Conference</span>
+                        <h3 class="text-xl font-bold text-primary my-3">National Pharmacy Conference 2023</h3>
+                        <p class="text-gray-600 mb-4">Join us for the annual national conference on emerging trends in pharmacy practice and research.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span><i class="far fa-calendar mr-1"></i> October 15, 2023</span>
+                            <a href="#" class="inline-flex items-center text-secondary font-semibold hover:text-primary transition duration-300 group">
+                                Read More <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- News 2 -->
+                <div class="news-card bg-white rounded-2xl overflow-hidden shadow-lg animate-slideUp" style="animation-delay: 0.1s;">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Research Award" class="news-image w-full h-48 object-cover">
+                    </div>
+                    <div class="news-content p-6 transition duration-500">
+                        <span class="text-sm text-primary font-semibold bg-red-50 py-1 px-3 rounded-full">Achievement</span>
+                        <h3 class="text-xl font-bold text-primary my-3">Research Grant Awarded</h3>
+                        <p class="text-gray-600 mb-4">Our faculty received a major research grant for innovative drug delivery systems from DST.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span><i class="far fa-calendar mr-1"></i> September 28, 2023</span>
+                            <a href="#" class="inline-flex items-center text-secondary font-semibold hover:text-primary transition duration-300 group">
+                                Read More <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- News 3 -->
+                <div class="news-card bg-white rounded-2xl overflow-hidden shadow-lg animate-slideUp" style="animation-delay: 0.2s;">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1584467735871-8db9ac8d0e92?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Campus Event" class="news-image w-full h-48 object-cover">
+                    </div>
+                    <div class="news-content p-6 transition duration-500">
+                        <span class="text-sm text-primary font-semibold bg-red-50 py-1 px-3 rounded-full">Event</span>
+                        <h3 class="text-xl font-bold text-primary my-3">Annual Cultural Fest</h3>
+                        <p class="text-gray-600 mb-4">Experience three days of cultural performances, competitions, and fun activities at our annual fest.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span><i class="far fa-calendar mr-1"></i> September 15, 2023</span>
+                            <a href="#" class="inline-flex items-center text-secondary font-semibold hover:text-primary transition duration-300 group">
+                                Read More <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- News 4 -->
+                <div class="news-card bg-white rounded-2xl overflow-hidden shadow-lg animate-slideUp" style="animation-delay: 0.3s;">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?ixlib=rb-4.0.3&auto=format&fit=crop&w=2080&q=80" alt="Placement News" class="news-image w-full h-48 object-cover">
+                    </div>
+                    <div class="news-content p-6 transition duration-500">
+                        <span class="text-sm text-primary font-semibold bg-red-50 py-1 px-3 rounded-full">Placement</span>
+                        <h3 class="text-xl font-bold text-primary my-3">Record Placement Season</h3>
+                        <p class="text-gray-600 mb-4">95% of our final year students placed in top pharmaceutical companies with attractive packages.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span><i class="far fa-calendar mr-1"></i> August 30, 2023</span>
+                            <a href="#" class="inline-flex items-center text-secondary font-semibold hover:text-primary transition duration-300 group">
+                                Read More <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- News 5 -->
+                <div class="news-card bg-white rounded-2xl overflow-hidden shadow-lg animate-slideUp" style="animation-delay: 0.4s;">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Workshop" class="news-image w-full h-48 object-cover">
+                    </div>
+                    <div class="news-content p-6 transition duration-500">
+                        <span class="text-sm text-primary font-semibold bg-red-50 py-1 px-3 rounded-full">Workshop</span>
+                        <h3 class="text-xl font-bold text-primary my-3">Industrial Pharmacy Workshop</h3>
+                        <p class="text-gray-600 mb-4">Hands-on workshop on Good Manufacturing Practices (GMP) conducted by industry experts.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span><i class="far fa-calendar mr-1"></i> August 15, 2023</span>
+                            <a href="#" class="inline-flex items-center text-secondary font-semibold hover:text-primary transition duration-300 group">
+                                Read More <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- News 6 -->
+                <div class="news-card bg-white rounded-2xl overflow-hidden shadow-lg animate-slideUp" style="animation-delay: 0.5s;">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1585435557343-3ce6097b6003?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Research Publication" class="news-image w-full h-48 object-cover">
+                    </div>
+                    <div class="news-content p-6 transition duration-500">
+                        <span class="text-sm text-primary font-semibold bg-red-50 py-1 px-3 rounded-full">Research</span>
+                        <h3 class="text-xl font-bold text-primary my-3">Breakthrough in Drug Delivery</h3>
+                        <p class="text-gray-600 mb-4">Our researchers develop novel nanoparticle-based drug delivery system for cancer treatment.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span><i class="far fa-calendar mr-1"></i> July 28, 2023</span>
+                            <a href="#" class="inline-flex items-center text-secondary font-semibold hover:text-primary transition duration-300 group">
+                                Read More <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View All News Button -->
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center bg-gradient-to-r from-primary to-secondary text-white font-semibold py-4 px-10 rounded-xl hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
+                    View All News <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Carousel -->
+    <section id="events" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold text-primary mb-4">Upcoming Events</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Mark your calendars for these exciting workshops, conferences, and events.</p>
+            </div>
+            
+            <div class="event-carousel rounded-2xl shadow-2xl overflow-hidden relative">
+                <!-- Slide 1 -->
+                <div class="event-slide active">
+                    <div class="grid grid-cols-1 lg:grid-cols-2">
+                        <div class="h-96 lg:h-auto">
+                            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Pharmacy Workshop" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8 bg-gradient-to-br from-primary to-secondary text-white flex flex-col justify-center">
+                            <span class="text-sm font-semibold bg-white/20 py-1 px-3 rounded-full w-fit mb-4">Workshop</span>
+                            <h3 class="text-3xl font-bold mb-4">Advanced Pharmaceutical Analysis Workshop</h3>
+                            <div class="flex items-center mb-4">
+                                <i class="far fa-calendar mr-3"></i>
+                                <span>November 15-17, 2023</span>
+                            </div>
+                            <div class="flex items-center mb-6">
+                                <i class="fas fa-map-marker-alt mr-3"></i>
+                                <span>Main Auditorium, REDES PHARMACY</span>
+                            </div>
+                            <p class="mb-6">Hands-on training on advanced analytical techniques including HPLC, GC-MS, and spectroscopy for pharmaceutical applications.</p>
+                            <a href="#" class="inline-flex items-center bg-white text-primary font-semibold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300 w-fit">
+                                Register Now <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="event-slide">
+                    <div class="grid grid-cols-1 lg:grid-cols-2">
+                        <div class="h-96 lg:h-auto">
+                            <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Pharmacy Conference" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8 bg-gradient-to-br from-secondary to-blue-500 text-white flex flex-col justify-center">
+                            <span class="text-sm font-semibold bg-white/20 py-1 px-3 rounded-full w-fit mb-4">Conference</span>
+                            <h3 class="text-3xl font-bold mb-4">International Conference on Pharmacy Education</h3>
+                            <div class="flex items-center mb-4">
+                                <i class="far fa-calendar mr-3"></i>
+                                <span>December 5-7, 2023</span>
+                            </div>
+                            <div class="flex items-center mb-6">
+                                <i class="fas fa-map-marker-alt mr-3"></i>
+                                <span>Convention Center, Hyderabad</span>
+                            </div>
+                            <p class="mb-6">Join global experts to discuss innovations, challenges, and future directions in pharmacy education and practice.</p>
+                            <a href="#" class="inline-flex items-center bg-white text-secondary font-semibold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300 w-fit">
+                                Register Now <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="event-slide">
+                    <div class="grid grid-cols-1 lg:grid-cols-2">
+                        <div class="h-96 lg:h-auto">
+                            <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?ixlib=rb-4.0.3&auto=format&fit=crop&w=2080&q=80" alt="Career Fair" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8 bg-gradient-to-br from-primary to-purple-600 text-white flex flex-col justify-center">
+                            <span class="text-sm font-semibold bg-white/20 py-1 px-3 rounded-full w-fit mb-4">Career Fair</span>
+                            <h3 class="text-3xl font-bold mb-4">Pharma Career Fair 2023</h3>
+                            <div class="flex items-center mb-4">
+                                <i class="far fa-calendar mr-3"></i>
+                                <span>January 12, 2024</span>
+                            </div>
+                            <div class="flex items-center mb-6">
+                                <i class="fas fa-map-marker-alt mr-3"></i>
+                                <span>Campus Grounds, REDES PHARMACY</span>
+                            </div>
+                            <p class="mb-6">Connect with top pharmaceutical companies and explore internship and job opportunities in the pharmaceutical industry.</p>
+                            <a href="#" class="inline-flex items-center bg-white text-primary font-semibold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300 w-fit">
+                                Register Now <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carousel Navigation -->
+                <div class="carousel-nav prev">
+                    <i class="fas fa-chevron-left text-gray-800"></i>
+                </div>
+                <div class="carousel-nav next">
+                    <i class="fas fa-chevron-right text-gray-800"></i>
+                </div>
+                
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators">
+                    <div class="carousel-indicator active" data-slide="0"></div>
+                    <div class="carousel-indicator" data-slide="1"></div>
+                    <div class="carousel-indicator" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Events Archive -->
+    <section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold text-primary mb-4">Past Events Archive</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Browse through our archive of past events, workshops, and conferences.</p>
+            </div>
+            
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-tab active py-3 px-6 bg-white rounded-xl shadow-md" data-filter="all">All Events</button>
+                <button class="filter-tab py-3 px-6 bg-white rounded-xl shadow-md" data-filter="conference">Conferences</button>
+                <button class="filter-tab py-3 px-6 bg-white rounded-xl shadow-md" data-filter="workshop">Workshops</button>
+                <button class="filter-tab py-3 px-6 bg-white rounded-xl shadow-md" data-filter="seminar">Seminars</button>
+                <button class="filter-tab py-3 px-6 bg-white rounded-xl shadow-md" data-filter="cultural">Cultural Events</button>
+            </div>
+            
+            <!-- Archive Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Past Event 1 -->
+                <div class="event-card bg-white rounded-2xl shadow-lg overflow-hidden animate-slideUp" data-category="conference">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Past Conference" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-primary font-semibold bg-red-50 py-1 px-3 rounded-full">Conference</span>
+                        <h3 class="text-xl font-bold text-primary my-3">Pharmacy Practice Conference 2023</h3>
+                        <p class="text-gray-600 mb-4">Annual conference focusing on clinical pharmacy and patient care practices.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span><i class="far fa-calendar mr-1"></i> March 15, 2023</span>
+                            <a href="#" class="text-secondary font-semibold hover:text-primary transition duration-300">View Photos</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Past Event 2 -->
+                <div class="event-card bg-white rounded-2xl shadow-lg overflow-hidden animate-slideUp" style="animation-delay: 0.1s;" data-category="workshop">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Past Workshop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-primary font-semibold bg-red-50 py-1 px-3 rounded-full">Workshop</span>
+                        <h3 class="text-xl font-bold text-primary my-3">Industrial Training Workshop</h3>
+                        <p class="text-gray-600 mb-4">Hands-on training on pharmaceutical manufacturing processes and quality control.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span><i class="far fa-calendar mr-1"></i> February 28, 2023</span>
+                            <a href="#" class="text-secondary font-semibold hover:text-primary transition duration-300">View Photos</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Past Event 3 -->
+                <div class="event-card bg-white rounded-2xl shadow-lg overflow-hidden animate-slideUp" style="animation-delay: 0.2s;" data-category="seminar">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1585435557343-3ce6097b6003?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Past Seminar" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-primary font-semibold bg-red-50 py-1 px-3 rounded-full">Seminar</span>
+                        <h3 class="text-xl font-bold text-primary my-3">Research Methodology Seminar</h3>
+                        <p class="text-gray-600 mb-4">Expert guidance on research design, data analysis, and scientific writing.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span><i class="far fa-calendar mr-1"></i> January 15, 2023</span>
+                            <a href="#" class="text-secondary font-semibold hover:text-primary transition duration-300">View Photos</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Past Event 4 -->
+                <div class="event-card bg-white rounded-2xl shadow-lg overflow-hidden animate-slideUp" style="animation-delay: 0.3s;" data-category="cultural">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1584467735871-8db9ac8d0e92?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Past Cultural Event" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-primary font-semibold bg-red-50 py-1 px-3 rounded-full">Cultural Event</span>
+                        <h3 class="text-xl font-bold text-primary my-3">Annual Day Celebration</h3>
+                        <p class="text-gray-600 mb-4">Colorful cultural performances and award ceremony celebrating student achievements.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span><i class="far fa-calendar mr-1"></i> December 20, 2022</span>
+                            <a href="#" class="text-secondary font-semibold hover:text-primary transition duration-300">View Photos</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Past Event 5 -->
+                <div class="event-card bg-white rounded-2xl shadow-lg overflow-hidden animate-slideUp" style="animation-delay: 0.4s;" data-category="conference">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Past Conference" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-primary font-semibold bg-red-50 py-1 px-3 rounded-full">Conference</span>
+                        <h3 class="text-xl font-bold text-primary my-3">Pharmaceutical Technology Conference</h3>
+                        <p class="text-gray-600 mb-4">Exploring innovations in drug formulation and delivery systems.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span><i class="far fa-calendar mr-1"></i> November 10, 2022</span>
+                            <a href="#" class="text-secondary font-semibold hover:text-primary transition duration-300">View Photos</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Past Event 6 -->
+                <div class="event-card bg-white rounded-2xl shadow-lg overflow-hidden animate-slideUp" style="animation-delay: 0.5s;" data-category="workshop">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Past Workshop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-primary font-semibold bg-red-50 py-1 px-3 rounded-full">Workshop</span>
+                        <h3 class="text-xl font-bold text-primary my-3">Clinical Pharmacy Workshop</h3>
+                        <p class="text-gray-600 mb-4">Training on patient counseling, medication therapy management, and clinical skills.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span><i class="far fa-calendar mr-1"></i> October 5, 2022</span>
+                            <a href="#" class="text-secondary font-semibold hover:text-primary transition duration-300">View Photos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View More Button -->
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center bg-gradient-to-r from-primary to-secondary text-white font-semibold py-4 px-10 rounded-xl hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
+                    View More Past Events <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Submit an Event</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">Have an event, workshop, or conference you'd like to organize at REDES PHARMACY? Submit your proposal.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#" class="bg-white text-primary font-semibold py-4 px-10 rounded-xl hover:bg-gray-100 transition duration-300 transform hover:-translate-y-1 shadow-lg">Submit Event Proposal</a>
+                <a href="#" class="bg-transparent border-2 border-white text-white font-semibold py-4 px-10 rounded-xl hover:bg-white/10 transition duration-300 transform hover:-translate-y-1">Download Event Guidelines</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Contact Us</h3>
+                    <div class="space-y-4">
+                        <p class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-4 text-accent"></i>
+                            <span>Pharmacy Nagar, Gachibowli, Hyderabad, Telangana 500032</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone-alt mr-4 text-accent"></i>
+                            <span>+91 40 1234 5678</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-4 text-accent"></i>
+                            <span>info@redespharmacy.edu.in</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Home</a></li>
+                        <li><a href="about.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> About Us</a></li>
+                        <li><a href="courses.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Courses</a></li>
+                        <li><a href="addmission.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Admissions</a></li>
+                        <li><a href="news.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> News & Events</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Programs -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Programs</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> B.Pharm</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> M.Pharm</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Pharm.D</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Ph.D</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Short Term Courses</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Social Media -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Connect With Us</h3>
+                    <div class="flex space-x-4 mb-8">
+                        <a href="#" class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-3">Subscribe to our newsletter</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-3 w-full rounded-l-xl text-dark focus:outline-none">
+                        <button class="bg-accent hover:bg-red-500 px-5 rounded-r-xl transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-700 text-center text-gray-400">
+                <p>&copy; 2023 REDES PHARMACY College, Hyderabad. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Event Carousel functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.event-slide');
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            const prevBtn = document.querySelector('.carousel-nav.prev');
+            const nextBtn = document.querySelector('.carousel-nav.next');
+            let currentSlide = 0;
+            
+            function showSlide(index) {
+                // Hide all slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                // Remove active class from all indicators
+                indicators.forEach(indicator => {
+                    indicator.classList.remove('active');
+                });
+                
+                // Show the selected slide
+                slides[index].classList.add('active');
+                indicators[index].classList.add('active');
+                currentSlide = index;
+            }
+            
+            // Next slide
+            nextBtn.addEventListener('click', function() {
+                let nextIndex = currentSlide + 1;
+                if (nextIndex >= slides.length) {
+                    nextIndex = 0;
+                }
+                showSlide(nextIndex);
+            });
+            
+            // Previous slide
+            prevBtn.addEventListener('click', function() {
+                let prevIndex = currentSlide - 1;
+                if (prevIndex < 0) {
+                    prevIndex = slides.length - 1;
+                }
+                showSlide(prevIndex);
+            });
+            
+            // Indicator clicks
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', function() {
+                    showSlide(index);
+                });
+            });
+            
+            // Auto-advance slides every 5 seconds
+            setInterval(function() {
+                let nextIndex = currentSlide + 1;
+                if (nextIndex >= slides.length) {
+                    nextIndex = 0;
+                }
+                showSlide(nextIndex);
+            }, 5000);
+        });
+
+        // Filter functionality for past events
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const eventCards = document.querySelectorAll('.event-card');
+        
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                filterTabs.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                // Show/hide event cards based on filter
+                eventCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        // Add animation for appearing cards
+                        card.style.animation = 'slideUp 0.5s ease-out';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // GSAP animations on scroll
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animate elements on scroll
+        gsap.utils.toArray('.animate-on-scroll').forEach(element => {
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 80%",
+                    end: "bottom 20%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Programs - REDES PHARMACY | Premier Pharmacy Courses in Hyderabad</title>
+    <meta name="description" content="Explore pharmacy programs at REDES PHARMACY including B.Pharm, M.Pharm, Pharm.D, and Ph.D with comprehensive details and eligibility criteria.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626', // Merune red
+                        secondary: '#1e40af', // Deep blue
+                        accent: '#ef4444', // Lighter red
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'fadeIn': 'fadeIn 0.8s ease-in-out',
+                        'slideUp': 'slideUp 0.8s ease-out',
+                        'slideInLeft': 'slideInLeft 0.8s ease-out',
+                        'slideInRight': 'slideInRight 0.8s ease-out',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        slideInLeft: {
+                            '0%': { transform: 'translateX(-30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(220, 38, 38, 0.5)' },
+                            '100%': { boxShadow: '0 0 20px rgba(220, 38, 38, 0.8)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(220, 38, 38, 0.85), rgba(30, 64, 175, 0.9)), url('https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #dc2626;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        .course-card {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .course-card:hover {
+            transform: translateY(-15px) rotateX(5deg) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 30px rgba(220, 38, 38, 0.3);
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .tab-button:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #dc2626, #1e40af);
+            transition: width 0.3s ease;
+        }
+        .tab-button.active:after {
+            width: 100%;
+        }
+        .tab-button.active {
+            color: #dc2626;
+            font-weight: 600;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .testimonial-card {
+            transition: all 0.4s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 4px;
+            background: linear-gradient(90deg, #dc2626, #1e40af);
+            bottom: -10px;
+            left: 15%;
+            border-radius: 2px;
+        }
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        .prospectus-cta {
+            background: linear-gradient(135deg, #dc2626, #1e40af);
+            position: relative;
+            overflow: hidden;
+        }
+        .prospectus-cta:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            animation: pulse-slow 4s infinite;
+        }
+        .testimonial-slider {
+            position: relative;
+            overflow: hidden;
+        }
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .testimonial-slide {
+            min-width: 100%;
+        }
+        @media (min-width: 768px) {
+            .testimonial-slide {
+                min-width: 50%;
+            }
+        }
+        @media (min-width: 1024px) {
+            .testimonial-slide {
+                min-width: 33.333%;
+            }
+        }
+    </style>
+</head>
+<body class="font-poppins bg-light text-dark">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">RP</div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">REDES PHARMACY</h1>
+                        <p class="text-xs text-gray-500">Hyderabad</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Home</a>
+                    
+                    <div class="dropdown relative">
+                        <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300 flex items-center">
+                            About <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="dropdown-menu absolute hidden bg-white shadow-xl rounded-lg mt-4 py-3 w-48 z-10 border border-gray-100">
+                            <a href="about.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">About Us</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown relative">
+                        <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300 flex items-center">
+                            Courses <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="dropdown-menu absolute hidden bg-white shadow-xl rounded-lg mt-4 py-3 w-48 z-10 border border-gray-100">
+                            <a href="courses.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">Courses</a>
+                            <a href="addmission.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">Addmission</a>
+                        </div>
+                    </div>
+                    
+                    <a href="research.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Research</a>
+                    
+                    <a href="department.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Departments</a>
+                    <a href="faculty.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Faculty</a>
+                    <a href="infrastructure.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Infrastructure</a>
+                    <a href="news.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">News</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Contact</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-primary focus:outline-none transition duration-300">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden py-4 border-t border-gray-200 bg-white rounded-lg shadow-lg mt-2">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">About</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Courses</a>
+                    <a href="research.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Research</a>
+                    <a href="addmission.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Admissions</a>
+                    <a href="department.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Departments</a>
+                    <a href="faculty.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Faculty</a>
+                    <a href="infrastructure.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Infrastructure</a>
+                    <a href="news.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">News</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-bg text-white py-24 md:py-32 relative overflow-hidden">
+        <!-- Floating elements for visual interest -->
+        <div class="floating-element absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full blur-xl"></div>
+        <div class="floating-element absolute bottom-20 right-10 w-32 h-32 bg-white/10 rounded-full blur-xl" style="animation-delay: 2s;"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-slideUp">Explore Our Academic Programs</h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto animate-slideUp" style="animation-delay: 0.2s;">Comprehensive learning paths for every aspiring pharmacist.</p>
+            <div class="animate-slideUp" style="animation-delay: 0.4s;">
+                <a href="#programs" class="inline-flex items-center bg-white text-primary font-semibold py-3 px-8 rounded-xl hover:bg-gray-100 transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                    View Programs <i class="fas fa-arrow-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Filter Tabs -->
+    <section id="programs" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold text-primary mb-4">Our Pharmacy Programs</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Choose from our diverse range of pharmacy programs designed to meet industry demands and student aspirations.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="tab-button active px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-medium hover:bg-gray-200 transition duration-300" data-tab="bpharm">B.Pharm</button>
+                <button class="tab-button px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-medium hover:bg-gray-200 transition duration-300" data-tab="mpharm">M.Pharm</button>
+                <button class="tab-button px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-medium hover:bg-gray-200 transition duration-300" data-tab="dpharm">D.Pharm</button>
+                <button class="tab-button px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-medium hover:bg-gray-200 transition duration-300" data-tab="pharmd">Pharm.D</button>
+                <button class="tab-button px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-medium hover:bg-gray-200 transition duration-300" data-tab="phd">Ph.D</button>
+            </div>
+            
+            <!-- B.Pharm Tab Content -->
+            <div id="bpharm" class="tab-content active">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Course Card 1 -->
+                    <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-primary to-red-500 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-pills text-white text-6xl z-10"></i>
+                            <div class="absolute inset-0 bg-black/10"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">B.Pharm - Regular</h3>
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <i class="far fa-clock mr-2 text-accent"></i>
+                                <span class="text-sm">4 Years</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 mb-4">
+                                <i class="fas fa-user-graduate mr-2 text-accent"></i>
+                                <span class="text-sm">10+2 with PCB</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Comprehensive undergraduate program covering pharmaceutical sciences, drug formulation, and pharmacy practice.</p>
+                            <a href="#" class="inline-flex items-center justify-center w-full bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300 transform hover:-translate-y-1">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Course Card 2 -->
+                    <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-secondary to-blue-500 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-flask text-white text-6xl z-10"></i>
+                            <div class="absolute inset-0 bg-black/10"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">B.Pharm - Lateral Entry</h3>
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <i class="far fa-clock mr-2 text-accent"></i>
+                                <span class="text-sm">3 Years</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 mb-4">
+                                <i class="fas fa-user-graduate mr-2 text-accent"></i>
+                                <span class="text-sm">Diploma in Pharmacy</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Direct entry to second year for diploma holders, focusing on advanced pharmaceutical concepts.</p>
+                            <a href="#" class="inline-flex items-center justify-center w-full bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300 transform hover:-translate-y-1">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Course Card 3 -->
+                    <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-capsules text-white text-6xl z-10"></i>
+                            <div class="absolute inset-0 bg-black/10"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">B.Pharm - Honors</h3>
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <i class="far fa-clock mr-2 text-accent"></i>
+                                <span class="text-sm">4 Years</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 mb-4">
+                                <i class="fas fa-user-graduate mr-2 text-accent"></i>
+                                <span class="text-sm">10+2 with PCB (75%+)</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Advanced program with research components and specialized electives for high-achieving students.</p>
+                            <a href="#" class="inline-flex items-center justify-center w-full bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300 transform hover:-translate-y-1">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- M.Pharm Tab Content -->
+            <div id="mpharm" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Course Card 1 -->
+                    <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-secondary to-blue-500 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-prescription-bottle text-white text-6xl z-10"></i>
+                            <div class="absolute inset-0 bg-black/10"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">M.Pharm - Pharmaceutics</h3>
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <i class="far fa-clock mr-2 text-accent"></i>
+                                <span class="text-sm">2 Years</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 mb-4">
+                                <i class="fas fa-user-graduate mr-2 text-accent"></i>
+                                <span class="text-sm">B.Pharm with 55%</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Advanced study of drug formulation, delivery systems, and pharmaceutical technology.</p>
+                            <a href="#" class="inline-flex items-center justify-center w-full bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300 transform hover:-translate-y-1">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Course Card 2 -->
+                    <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-primary to-red-500 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-vial text-white text-6xl z-10"></i>
+                            <div class="absolute inset-0 bg-black/10"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">M.Pharm - Pharmacology</h3>
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <i class="far fa-clock mr-2 text-accent"></i>
+                                <span class="text-sm">2 Years</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 mb-4">
+                                <i class="fas fa-user-graduate mr-2 text-accent"></i>
+                                <span class="text-sm">B.Pharm with 55%</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Comprehensive study of drug actions, mechanisms, and therapeutic applications.</p>
+                            <a href="#" class="inline-flex items-center justify-center w-full bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300 transform hover:-translate-y-1">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Course Card 3 -->
+                    <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-secondary to-indigo-600 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-microscope text-white text-6xl z-10"></i>
+                            <div class="absolute inset-0 bg-black/10"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">M.Pharm - Pharmaceutical Analysis</h3>
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <i class="far fa-clock mr-2 text-accent"></i>
+                                <span class="text-sm">2 Years</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 mb-4">
+                                <i class="fas fa-user-graduate mr-2 text-accent"></i>
+                                <span class="text-sm">B.Pharm with 55%</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Specialization in analytical techniques for drug quality control and validation.</p>
+                            <a href="#" class="inline-flex items-center justify-center w-full bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300 transform hover:-translate-y-1">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- D.Pharm Tab Content -->
+            <div id="dpharm" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Course Card 1 -->
+                    <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-primary to-pink-600 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-tablets text-white text-6xl z-10"></i>
+                            <div class="absolute inset-0 bg-black/10"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">D.Pharm - Regular</h3>
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <i class="far fa-clock mr-2 text-accent"></i>
+                                <span class="text-sm">2 Years</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 mb-4">
+                                <i class="fas fa-user-graduate mr-2 text-accent"></i>
+                                <span class="text-sm">10+2 with Science</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Diploma program focusing on fundamental pharmacy knowledge and practical skills.</p>
+                            <a href="#" class="inline-flex items-center justify-center w-full bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300 transform hover:-translate-y-1">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pharm.D Tab Content -->
+            <div id="pharmd" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Course Card 1 -->
+                    <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-secondary to-blue-500 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-user-md text-white text-6xl z-10"></i>
+                            <div class="absolute inset-0 bg-black/10"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">Pharm.D - Regular</h3>
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <i class="far fa-clock mr-2 text-accent"></i>
+                                <span class="text-sm">6 Years</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 mb-4">
+                                <i class="fas fa-user-graduate mr-2 text-accent"></i>
+                                <span class="text-sm">10+2 with PCB</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Doctor of Pharmacy program with clinical focus and patient care orientation.</p>
+                            <a href="#" class="inline-flex items-center justify-center w-full bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300 transform hover:-translate-y-1">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Course Card 2 -->
+                    <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-primary to-red-500 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-stethoscope text-white text-6xl z-10"></i>
+                            <div class="absolute inset-0 bg-black/10"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">Pharm.D - Post Baccalaureate</h3>
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <i class="far fa-clock mr-2 text-accent"></i>
+                                <span class="text-sm">3 Years</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 mb-4">
+                                <i class="fas fa-user-graduate mr-2 text-accent"></i>
+                                <span class="text-sm">B.Pharm Degree</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Advanced clinical pharmacy program for B.Pharm graduates seeking specialization.</p>
+                            <a href="#" class="inline-flex items-center justify-center w-full bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300 transform hover:-translate-y-1">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ph.D Tab Content -->
+            <div id="phd" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Course Card 1 -->
+                    <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-graduation-cap text-white text-6xl z-10"></i>
+                            <div class="absolute inset-0 bg-black/10"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">Ph.D - Pharmaceutical Sciences</h3>
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <i class="far fa-clock mr-2 text-accent"></i>
+                                <span class="text-sm">3-5 Years</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 mb-4">
+                                <i class="fas fa-user-graduate mr-2 text-accent"></i>
+                                <span class="text-sm">M.Pharm with 55%</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Research-focused doctoral program in advanced pharmaceutical sciences.</p>
+                            <a href="#" class="inline-flex items-center justify-center w-full bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300 transform hover:-translate-y-1">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Course Card 2 -->
+                    <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-secondary to-indigo-600 flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-dna text-white text-6xl z-10"></i>
+                            <div class="absolute inset-0 bg-black/10"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">Ph.D - Pharmacology</h3>
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <i class="far fa-clock mr-2 text-accent"></i>
+                                <span class="text-sm">3-5 Years</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 mb-4">
+                                <i class="fas fa-user-graduate mr-2 text-accent"></i>
+                                <span class="text-sm">M.Pharm with 55%</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Advanced research in drug discovery, mechanisms, and therapeutic applications.</p>
+                            <a href="#" class="inline-flex items-center justify-center w-full bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300 transform hover:-translate-y-1">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Prospectus CTA -->
+    <section class="py-16 prospectus-cta text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Get Our Complete Course Guide</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">Download our detailed prospectus with comprehensive information about all programs, fees, and admission procedures.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#" class="bg-white text-primary font-semibold py-4 px-10 rounded-xl hover:bg-gray-100 transition duration-300 transform hover:-translate-y-1 shadow-lg flex items-center justify-center">
+                    <i class="fas fa-download mr-2"></i> Download Prospectus
+                </a>
+                <a href="#" class="bg-transparent border-2 border-white text-white font-semibold py-4 px-10 rounded-xl hover:bg-white/10 transition duration-300 transform hover:-translate-y-1 flex items-center justify-center">
+                    <i class="fas fa-phone-alt mr-2"></i> Contact Advisor
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Testimonials -->
+    <section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold text-primary mb-4">Student Testimonials</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Hear from our students about their experiences in our pharmacy programs.</p>
+            </div>
+            
+            <div class="testimonial-slider relative">
+                <div class="testimonial-track" id="testimonial-track">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-slide px-4">
+                        <div class="testimonial-card bg-white rounded-2xl shadow-lg p-8 h-full">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 rounded-full overflow-hidden mr-4 border-2 border-primary">
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Priya Sharma" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-primary">Priya Sharma</h4>
+                                    <p class="text-sm text-gray-500">B.Pharm, 3rd Year</p>
+                                </div>
+                            </div>
+                            <div class="text-gray-600 mb-6">
+                                <p>"The B.Pharm program at REDES PHARMACY has given me a strong foundation in pharmaceutical sciences. The faculty is supportive, and the practical labs are well-equipped. I feel prepared for a successful career in pharmacy."</p>
+                            </div>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-slide px-4">
+                        <div class="testimonial-card bg-white rounded-2xl shadow-lg p-8 h-full">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 rounded-full overflow-hidden mr-4 border-2 border-primary">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Rahul Kumar" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-primary">Rahul Kumar</h4>
+                                    <p class="text-sm text-gray-500">M.Pharm, Pharmaceutics</p>
+                                </div>
+                            </div>
+                            <div class="text-gray-600 mb-6">
+                                <p>"The M.Pharm program has been transformative. The research opportunities and guidance from experienced faculty have helped me publish my first research paper. The campus facilities are excellent for advanced pharmaceutical research."</p>
+                            </div>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-slide px-4">
+                        <div class="testimonial-card bg-white rounded-2xl shadow-lg p-8 h-full">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 rounded-full overflow-hidden mr-4 border-2 border-primary">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Anita Reddy" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-primary">Anita Reddy</h4>
+                                    <p class="text-sm text-gray-500">Pharm.D, 5th Year</p>
+                                </div>
+                            </div>
+                            <div class="text-gray-600 mb-6">
+                                <p>"The Pharm.D program provides excellent clinical exposure. The hospital rotations have given me real-world experience in patient care. The curriculum balances theoretical knowledge with practical skills perfectly."</p>
+                            </div>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 4 -->
+                    <div class="testimonial-slide px-4">
+                        <div class="testimonial-card bg-white rounded-2xl shadow-lg p-8 h-full">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 rounded-full overflow-hidden mr-4 border-2 border-primary">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Vikram Singh" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-primary">Vikram Singh</h4>
+                                    <p class="text-sm text-gray-500">Ph.D, Pharmaceutical Sciences</p>
+                                </div>
+                            </div>
+                            <div class="text-gray-600 mb-6">
+                                <p>"The Ph.D program at REDES PHARMACY offers outstanding research facilities and mentorship. I'm working on novel drug delivery systems with guidance from experts in the field. The research environment is collaborative and stimulating."</p>
+                            </div>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation Buttons -->
+                <button id="testimonial-prev" class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-white text-primary w-10 h-10 rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition duration-300 z-10">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button id="testimonial-next" class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-white text-primary w-10 h-10 rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition duration-300 z-10">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Dots Indicator -->
+            <div class="flex justify-center mt-8 space-x-2">
+                <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 transition duration-300" data-index="0"></button>
+                <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 transition duration-300" data-index="1"></button>
+                <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 transition duration-300" data-index="2"></button>
+                <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 transition duration-300" data-index="3"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Contact Us</h3>
+                    <div class="space-y-4">
+                        <p class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-4 text-accent"></i>
+                            <span>Pharmacy Nagar, Gachibowli, Hyderabad, Telangana 500032</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone-alt mr-4 text-accent"></i>
+                            <span>+91 40 1234 5678</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-4 text-accent"></i>
+                            <span>info@redespharmacy.edu.in</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Home</a></li>
+                        <li><a href="about.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> About Us</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Courses</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Admissions</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Research</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Programs -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Programs</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> B.Pharm</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> M.Pharm</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Pharm.D</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Ph.D</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Short Term Courses</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Social Media -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Connect With Us</h3>
+                    <div class="flex space-x-4 mb-8">
+                        <a href="#" class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-3">Subscribe to our newsletter</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-3 w-full rounded-l-xl text-dark focus:outline-none">
+                        <button class="bg-accent hover:bg-red-500 px-5 rounded-r-xl transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-700 text-center text-gray-400">
+                <p>&copy; 2023 REDES PHARMACY College, Hyderabad. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Tab functionality
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = button.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Testimonial slider functionality
+        const track = document.getElementById('testimonial-track');
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        const prevButton = document.getElementById('testimonial-prev');
+        const nextButton = document.getElementById('testimonial-next');
+        
+        let currentIndex = 0;
+        const slideCount = slides.length;
+        
+        // Set initial active dot
+        dots[0].classList.add('bg-primary');
+        
+        // Function to update slider position
+        function updateSlider() {
+            let slideWidth;
+            if (window.innerWidth >= 1024) {
+                slideWidth = 33.333; // 3 slides visible
+            } else if (window.innerWidth >= 768) {
+                slideWidth = 50; // 2 slides visible
+            } else {
+                slideWidth = 100; // 1 slide visible
+            }
+            
+            track.style.transform = `translateX(-${currentIndex * slideWidth}%)`;
+            
+            // Update dots
+            dots.forEach((dot, index) => {
+                if (index === currentIndex) {
+                    dot.classList.add('bg-primary');
+                } else {
+                    dot.classList.remove('bg-primary');
+                }
+            });
+        }
+        
+        // Next button click
+        nextButton.addEventListener('click', () => {
+            if (window.innerWidth >= 1024) {
+                currentIndex = (currentIndex + 1) % (slideCount - 2);
+            } else if (window.innerWidth >= 768) {
+                currentIndex = (currentIndex + 1) % (slideCount - 1);
+            } else {
+                currentIndex = (currentIndex + 1) % slideCount;
+            }
+            updateSlider();
+        });
+        
+        // Previous button click
+        prevButton.addEventListener('click', () => {
+            if (window.innerWidth >= 1024) {
+                currentIndex = (currentIndex - 1 + (slideCount - 2)) % (slideCount - 2);
+            } else if (window.innerWidth >= 768) {
+                currentIndex = (currentIndex - 1 + (slideCount - 1)) % (slideCount - 1);
+            } else {
+                currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+            }
+            updateSlider();
+        });
+        
+        // Dot click
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentIndex = index;
+                updateSlider();
+            });
+        });
+        
+        // Update on window resize
+        window.addEventListener('resize', updateSlider);
+        
+        // GSAP animations on scroll
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animate course cards on scroll
+        gsap.utils.toArray('.course-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 80%",
+                    end: "bottom 20%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                delay: i * 0.1,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>

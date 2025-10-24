@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - REDES PHARMACY | Premier Pharmacy Education in Hyderabad</title>
+    <meta name="description" content="Get in touch with REDES PHARMACY College in Hyderabad for admissions, queries, and more information.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626', // Merune red
+                        secondary: '#1e40af', // Deep blue
+                        accent: '#ef4444', // Lighter red
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'fadeIn': 'fadeIn 0.8s ease-in-out',
+                        'slideUp': 'slideUp 0.8s ease-out',
+                        'slideInLeft': 'slideInLeft 0.8s ease-out',
+                        'slideInRight': 'slideInRight 0.8s ease-out',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        slideInLeft: {
+                            '0%': { transform: 'translateX(-30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(220, 38, 38, 0.85), rgba(30, 64, 175, 0.9)), url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=2126&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #dc2626;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        .contact-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .contact-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .contact-icon {
+            transition: all 0.4s ease;
+        }
+        .contact-card:hover .contact-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #dc2626, #1e40af);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            box-shadow: 0 4px 15px 0 rgba(220, 38, 38, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px 0 rgba(220, 38, 38, 0.4);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            box-shadow: 0 4px 15px 0 rgba(30, 64, 175, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px 0 rgba(30, 64, 175, 0.4);
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 4px;
+            background: linear-gradient(90deg, #dc2626, #1e40af);
+            bottom: -10px;
+            left: 15%;
+            border-radius: 2px;
+        }
+        .form-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .form-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #ffffff;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+            transform: translateY(-2px);
+        }
+        .form-input:focus + .form-icon {
+            color: #dc2626;
+            transform: scale(1.1);
+        }
+        .form-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .form-label {
+            position: absolute;
+            left: 3rem;
+            top: 1rem;
+            color: #9ca3af;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            background-color: white;
+            padding: 0 0.5rem;
+        }
+        .form-input:focus ~ .form-label,
+        .form-input:not(:placeholder-shown) ~ .form-label {
+            top: -0.5rem;
+            left: 0.8rem;
+            font-size: 0.75rem;
+            color: #dc2626;
+            font-weight: 600;
+        }
+        .map-container {
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+            height: 400px;
+        }
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+    </style>
+</head>
+<body class="font-poppins bg-light text-dark">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">RP</div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">REDES PHARMACY</h1>
+                        <p class="text-xs text-gray-500">Hyderabad</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Home</a>
+                    
+                    <div class="dropdown relative">
+                        <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300 flex items-center">
+                            About <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="dropdown-menu absolute hidden bg-white shadow-xl rounded-lg mt-4 py-3 w-48 z-10 border border-gray-100">
+                            <a href="about.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">About Us</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">Leadership</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">Accreditations</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown relative">
+                        <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300 flex items-center">
+                            Courses <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="dropdown-menu absolute hidden bg-white shadow-xl rounded-lg mt-4 py-3 w-48 z-10 border border-gray-100">
+                            <a href="courses.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">Courses</a>
+                            <a href="addmission.html" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">Addmission</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">Pharm.D</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-200">Ph.D</a>
+                        </div>
+                    </div>
+                    
+                    <a href="research.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Research</a>
+                    
+                    <a href="departments.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Departments</a>
+                    <a href="faculty.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Faculty</a>
+                    <a href="infrastructure.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">Infrastructure</a>
+                    <a href="news.html" class="nav-link text-gray-700 hover:text-primary font-medium transition duration-300">News & Events</a>
+                    <a href="contact.html" class="nav-link text-primary font-medium transition duration-300">Contact</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-primary focus:outline-none transition duration-300">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden py-4 border-t border-gray-200 bg-white rounded-lg shadow-lg mt-2">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Home</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">About</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Courses</a>
+                    <a href="research.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Research</a>
+                    <a href="departments.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Departments</a>
+                    <a href="faculty.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Faculty</a>
+                    <a href="infrastructure.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Infrastructure</a>
+                    <a href="news.html" class="text-gray-700 hover:text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">News & Events</a>
+                    <a href="contact.html" class="text-primary font-medium py-2 px-4 rounded-lg hover:bg-red-50 transition duration-200">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-20 md:py-32 relative overflow-hidden">
+        <!-- Floating elements for visual interest -->
+        <div class="floating-element absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full blur-xl"></div>
+        <div class="floating-element absolute bottom-20 right-10 w-32 h-32 bg-white/10 rounded-full blur-xl" style="animation-delay: 2s;"></div>
+        <div class="floating-element absolute top-1/2 left-1/3 w-16 h-16 bg-white/10 rounded-full blur-xl" style="animation-delay: 4s;"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center animate-fadeIn">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-slideUp">Get in Touch with <span class="bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Pharmacy College</span></h1>
+                <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto animate-slideUp" style="animation-delay: 0.2s;">We're here to answer your questions and help you with admissions, courses, and more.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-6 animate-slideUp" style="animation-delay: 0.4s;">
+                    <a href="#contact-form" class="btn-primary text-white font-semibold py-4 px-10 rounded-xl">Send Message</a>
+                    <a href="#contact-info" class="btn-secondary text-white font-semibold py-4 px-10 rounded-xl">Contact Info</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Cards -->
+    <section id="contact-info" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold text-primary mb-4">Contact Information</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Reach out to us through any of these channels. We're always happy to help.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Address Card -->
+                <div class="contact-card bg-white rounded-2xl shadow-lg p-6 text-center transition duration-500 hover:shadow-xl animate-slideUp">
+                    <div class="contact-icon w-20 h-20 bg-gradient-to-br from-primary to-red-500 rounded-2xl flex items-center justify-center text-white mx-auto mb-4 shadow-lg">
+                        <i class="fas fa-map-marker-alt text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">Our Address</h3>
+                    <p class="text-gray-600 mb-4">Pharmacy Nagar, Gachibowli, Hyderabad, Telangana 500032</p>
+                    <a href="#map" class="inline-flex items-center text-secondary font-semibold hover:text-primary transition duration-300 group">
+                        View on Map <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </a>
+                </div>
+                
+                <!-- Phone Card -->
+                <div class="contact-card bg-white rounded-2xl shadow-lg p-6 text-center transition duration-500 hover:shadow-xl animate-slideUp" style="animation-delay: 0.1s;">
+                    <div class="contact-icon w-20 h-20 bg-gradient-to-br from-secondary to-blue-500 rounded-2xl flex items-center justify-center text-white mx-auto mb-4 shadow-lg">
+                        <i class="fas fa-phone-alt text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">Phone Number</h3>
+                    <p class="text-gray-600 mb-4">+91 40 1234 5678<br>+91 40 1234 5679</p>
+                    <a href="tel:+914012345678" class="inline-flex items-center text-secondary font-semibold hover:text-primary transition duration-300 group">
+                        Call Now <i class="fas fa-phone ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </a>
+                </div>
+                
+                <!-- Email Card -->
+                <div class="contact-card bg-white rounded-2xl shadow-lg p-6 text-center transition duration-500 hover:shadow-xl animate-slideUp" style="animation-delay: 0.2s;">
+                    <div class="contact-icon w-20 h-20 bg-gradient-to-br from-primary to-purple-600 rounded-2xl flex items-center justify-center text-white mx-auto mb-4 shadow-lg">
+                        <i class="fas fa-envelope text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">Email Address</h3>
+                    <p class="text-gray-600 mb-4">info@redespharmacy.edu.in<br>admissions@redespharmacy.edu.in</p>
+                    <a href="mailto:info@redespharmacy.edu.in" class="inline-flex items-center text-secondary font-semibold hover:text-primary transition duration-300 group">
+                        Send Email <i class="fas fa-paper-plane ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </a>
+                </div>
+                
+                <!-- Social Card -->
+                <div class="contact-card bg-white rounded-2xl shadow-lg p-6 text-center transition duration-500 hover:shadow-xl animate-slideUp" style="animation-delay: 0.3s;">
+                    <div class="contact-icon w-20 h-20 bg-gradient-to-br from-secondary to-indigo-600 rounded-2xl flex items-center justify-center text-white mx-auto mb-4 shadow-lg">
+                        <i class="fas fa-share-alt text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">Social Media</h3>
+                    <p class="text-gray-600 mb-4">Follow us on social media for updates and news.</p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="social-icon w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white hover:bg-accent transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white hover:bg-accent transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white hover:bg-accent transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white hover:bg-accent transition duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Map & Contact Form -->
+    <section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Google Map Embed -->
+                <div class="animate-slideInLeft">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6">Find Us on Map</h2>
+                    <p class="text-gray-600 mb-6">Our campus is located in the heart of Hyderabad's educational hub, easily accessible from all parts of the city.</p>
+                    <div class="map-container" id="map">
+                        <!-- Google Maps Embed -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.962646655258!2d78.34958997501442!3d17.41280250113178!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb96dfdbb14f5d%3A0x6d1e2f4f4b0c1b1e!2sGachibowli%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1691234567890!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div class="mt-6 p-4 bg-white rounded-xl shadow-md">
+                        <h3 class="text-lg font-bold text-primary mb-2">Transportation Options</h3>
+                        <ul class="text-gray-600 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-bus mt-1 mr-2 text-primary"></i>
+                                <span>Bus: Routes 216, 217, 218 stop near campus</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-train mt-1 mr-2 text-primary"></i>
+                                <span>Metro: Nearest station - Gachibowli Metro (1.5 km)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-car mt-1 mr-2 text-primary"></i>
+                                <span>Car: Ample parking available on campus</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="animate-slideInRight" id="contact-form">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6">Send Us a Message</h2>
+                    <p class="text-gray-600 mb-8">Have questions about admissions, courses, or anything else? Get in touch with us.</p>
+                    
+                    <form class="bg-white p-8 rounded-2xl shadow-lg">
+                        <div class="form-group">
+                            <i class="form-icon fas fa-user"></i>
+                            <input type="text" id="name" class="form-input" placeholder=" " required>
+                            <label for="name" class="form-label">Full Name</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <i class="form-icon fas fa-envelope"></i>
+                            <input type="email" id="email" class="form-input" placeholder=" " required>
+                            <label for="email" class="form-label">Email Address</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <i class="form-icon fas fa-phone"></i>
+                            <input type="tel" id="phone" class="form-input" placeholder=" ">
+                            <label for="phone" class="form-label">Phone Number (Optional)</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <i class="form-icon fas fa-tag"></i>
+                            <select id="subject" class="form-input" required>
+                                <option value="" disabled selected></option>
+                                <option value="admission">Admission Inquiry</option>
+                                <option value="course">Course Information</option>
+                                <option value="faculty">Faculty Contact</option>
+                                <option value="research">Research Collaboration</option>
+                                <option value="partnership">Industry Partnership</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <label for="subject" class="form-label">Subject</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <i class="form-icon fas fa-comment-alt mt-3"></i>
+                            <textarea id="message" class="form-input form-textarea" placeholder=" " required></textarea>
+                            <label for="message" class="form-label">Your Message</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary text-white font-semibold py-4 px-6 rounded-xl hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Contact Options -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold text-primary mb-4">Other Ways to Connect</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">We offer multiple channels for communication to ensure we're accessible to everyone.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Admissions Office -->
+                <div class="bg-gradient-to-br from-primary to-red-500 text-white rounded-2xl p-8 shadow-lg animate-slideUp">
+                    <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-white mb-6">
+                        <i class="fas fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Admissions Office</h3>
+                    <p class="mb-6">Get information about courses, eligibility, admission process, and deadlines.</p>
+                    <div class="space-y-3">
+                        <p class="flex items-center">
+                            <i class="fas fa-phone mr-3"></i>
+                            <span>+91 40 1234 5680</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-3"></i>
+                            <span>admissions@redespharmacy.edu.in</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-clock mr-3"></i>
+                            <span>Mon-Fri: 9 AM - 5 PM</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Student Support -->
+                <div class="bg-gradient-to-br from-secondary to-blue-500 text-white rounded-2xl p-8 shadow-lg animate-slideUp" style="animation-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-white mb-6">
+                        <i class="fas fa-hands-helping text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Student Support</h3>
+                    <p class="mb-6">Assistance with academic issues, counseling services, and student welfare.</p>
+                    <div class="space-y-3">
+                        <p class="flex items-center">
+                            <i class="fas fa-phone mr-3"></i>
+                            <span>+91 40 1234 5681</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-3"></i>
+                            <span>studentsupport@redespharmacy.edu.in</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-clock mr-3"></i>
+                            <span>Mon-Sat: 9 AM - 6 PM</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Research & Collaboration -->
+                <div class="bg-gradient-to-br from-primary to-purple-600 text-white rounded-2xl p-8 shadow-lg animate-slideUp" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-white mb-6">
+                        <i class="fas fa-flask text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Research & Collaboration</h3>
+                    <p class="mb-6">For research partnerships, industry collaborations, and academic exchanges.</p>
+                    <div class="space-y-3">
+                        <p class="flex items-center">
+                            <i class="fas fa-phone mr-3"></i>
+                            <span>+91 40 1234 5682</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-3"></i>
+                            <span>research@redespharmacy.edu.in</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-clock mr-3"></i>
+                            <span>Mon-Fri: 10 AM - 4 PM</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold text-primary mb-4">Frequently Asked Questions</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Quick answers to common questions about admissions, courses, and campus life.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- FAQ Column 1 -->
+                <div class="space-y-6 animate-slideInLeft">
+                    <div class="bg-white p-6 rounded-2xl shadow-md transition duration-300 hover:shadow-lg">
+                        <h3 class="text-xl font-bold text-primary mb-2">What are the admission requirements for B.Pharm?</h3>
+                        <p class="text-gray-600">Candidates must have passed 10+2 with Physics, Chemistry, and Biology/Mathematics with minimum 50% marks. Admission is based on entrance exam scores and counseling.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-md transition duration-300 hover:shadow-lg">
+                        <h3 class="text-xl font-bold text-primary mb-2">Does the college provide hostel facilities?</h3>
+                        <p class="text-gray-600">Yes, we provide separate hostel facilities for boys and girls with modern amenities, 24/7 security, and Wi-Fi connectivity. Hostel admission is based on availability.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-md transition duration-300 hover:shadow-lg">
+                        <h3 class="text-xl font-bold text-primary mb-2">What is the duration of the Pharm.D program?</h3>
+                        <p class="text-gray-600">The Pharm.D program is a 6-year course including 5 years of academic study and 1 year of internship or residency.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Column 2 -->
+                <div class="space-y-6 animate-slideInRight">
+                    <div class="bg-white p-6 rounded-2xl shadow-md transition duration-300 hover:shadow-lg">
+                        <h3 class="text-xl font-bold text-primary mb-2">Are there scholarship opportunities available?</h3>
+                        <p class="text-gray-600">Yes, we offer various scholarships based on merit and financial need. Government scholarships are also available for eligible students.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-md transition duration-300 hover:shadow-lg">
+                        <h3 class="text-xl font-bold text-primary mb-2">What are the placement opportunities after graduation?</h3>
+                        <p class="text-gray-600">We have a dedicated placement cell that facilitates campus recruitment. Our students have been placed in leading pharmaceutical companies, hospitals, and research organizations.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-md transition duration-300 hover:shadow-lg">
+                        <h3 class="text-xl font-bold text-primary mb-2">Can international students apply?</h3>
+                        <p class="text-gray-600">Yes, we welcome international students. They need to provide equivalent qualification documents and meet the eligibility criteria. Additional documentation may be required.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="faq.html" class="inline-flex items-center bg-gradient-to-r from-primary to-secondary text-white font-semibold py-4 px-10 rounded-xl hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
+                    View All FAQs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Start Your Pharmacy Journey?</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">Contact our admissions team today to learn more about our programs and application process.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="addmission.html" class="bg-white text-primary font-semibold py-4 px-10 rounded-xl hover:bg-gray-100 transition duration-300 transform hover:-translate-y-1 shadow-lg">Apply Now</a>
+                <a href="#contact-form" class="bg-transparent border-2 border-white text-white font-semibold py-4 px-10 rounded-xl hover:bg-white/10 transition duration-300 transform hover:-translate-y-1">Request Information</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Contact Us</h3>
+                    <div class="space-y-4">
+                        <p class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-4 text-accent"></i>
+                            <span>Pharmacy Nagar, Gachibowli, Hyderabad, Telangana 500032</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone-alt mr-4 text-accent"></i>
+                            <span>+91 40 1234 5678</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-4 text-accent"></i>
+                            <span>info@redespharmacy.edu.in</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Home</a></li>
+                        <li><a href="about.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> About Us</a></li>
+                        <li><a href="courses.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Courses</a></li>
+                        <li><a href="addmission.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Admissions</a></li>
+                        <li><a href="contact.html" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Programs -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Programs</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> B.Pharm</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> M.Pharm</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Pharm.D</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Ph.D</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300 flex items-center group"><i class="fas fa-chevron-right mr-2 text-xs group-hover:translate-x-1 transition-transform duration-300"></i> Short Term Courses</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Social Media -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Connect With Us</h3>
+                    <div class="flex space-x-4 mb-8">
+                        <a href="#" class="social-icon w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon w-12 h-12 bg-primary rounded-xl flex items-center justify-center hover:bg-accent transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-3">Subscribe to our newsletter</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-3 w-full rounded-l-xl text-dark focus:outline-none">
+                        <button class="bg-accent hover:bg-red-500 px-5 rounded-r-xl transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-700 text-center text-gray-400">
+                <p>&copy; 2023 REDES PHARMACY College, Hyderabad. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Form validation and submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.querySelector('form');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Basic form validation
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                if (!name || !email || !subject || !message) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+                
+                // If validation passes, show success message
+                alert('Thank you for your message! We will get back to you soon.');
+                contactForm.reset();
+            });
+            
+            // Enhanced focus effects for form inputs
+            const formInputs = document.querySelectorAll('.form-input');
+            
+            formInputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+                
+                input.addEventListener('blur', function() {
+                    if (!this.value) {
+                        this.parentElement.classList.remove('focused');
+                    }
+                });
+            });
+        });
+
+        // GSAP animations on scroll
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animate elements on scroll
+        gsap.utils.toArray('.animate-on-scroll').forEach(element => {
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 80%",
+                    end: "bottom 20%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>
